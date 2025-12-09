@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="738.000000pt" height="734.000000pt" viewBox="0 0 738.000000 734.000000" preserveAspectRatio="xMidYMid meet">
+                <g transform="translate(0.000000,734.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                    <path d="M3400 4155 l0 -375 375 0 375 0 0 375 0 375 -375 0 -375 0 0 -375z m430 5 l0 -290 -55 0 -55 0 0 290 0 290 55 0 55 0 0 -290z"/>
+                    <path d="M1768 3364 c-5 -4 -8 -130 -8 -281 l0 -273 150 0 c190 0 243 11 293 60 34 34 37 42 37 93 0 45 -5 61 -27 87 -14 17 -38 36 -52 41 l-25 10 29 19 c39 25 54 56 55 108 0 56 -27 94 -82 118 -34 14 -78 19 -203 22 -88 2 -163 0 -167 -4z m290 -120 c17 -12 22 -24 20 -47 -4 -41 -35 -57 -115 -57 l-63 0 0 60 0 60 68 0 c46 0 75 -5 90 -16z m6 -216 c46 -20 46 -81 -1 -99 -13 -5 -56 -9 -94 -9 l-69 0 0 60 0 60 70 0 c38 0 80 -5 94 -12z"/>
+                    <path d="M2380 3090 l0 -280 185 0 185 0 0 60 0 60 -120 0 -120 0 0 220 0 220 -65 0 -65 0 0 -280z"/>
+                    <path d="M3038 3357 c-205 -58 -274 -298 -133 -465 14 -17 52 -44 83 -59 77 -37 191 -40 267 -5 109 50 165 138 165 260 0 87 -15 126 -69 185 -73 79 -205 114 -313 84z m172 -130 c49 -32 74 -81 74 -142 0 -165 -189 -225 -288 -92 -16 22 -21 43 -21 92 0 71 17 103 75 143 45 30 115 30 160 -1z"/>
+                    <path d="M3713 3355 c-137 -42 -206 -132 -207 -265 -1 -63 4 -84 27 -132 51 -104 135 -152 267 -152 82 0 168 24 207 56 9 7 13 44 13 119 l0 109 -55 0 -55 0 0 -73 0 -74 -39 -13 c-50 -16 -125 -8 -160 17 -43 32 -73 100 -68 156 11 125 140 185 263 122 l49 -25 37 42 37 43 -27 23 c-36 29 -142 62 -201 61 -25 0 -65 -6 -88 -14z"/>
+                    <path d="M4467 3098 c-64 -150 -117 -276 -117 -280 0 -5 31 -8 68 -8 l68 0 18 50 18 50 125 0 124 0 21 -50 21 -50 72 0 73 0 -117 280 -116 280 -71 0 -71 0 -116 -272z m198 95 c4 -10 20 -53 36 -95 l28 -78 -79 0 c-44 0 -80 2 -80 4 0 3 27 76 59 159 12 31 26 35 36 10z"/>
+                    <path d="M5640 3090 l0 -280 70 0 70 0 0 280 0 280 -70 0 -70 0 0 -280z"/>
+                    <path d="M5060 3086 l0 -276 65 0 65 0 0 80 0 80 78 0 c102 0 149 14 193 59 44 43 64 106 55 170 -9 62 -35 102 -87 131 -41 23 -55 25 -206 28 l-163 4 0 -276z m311 135 c10 -13 19 -38 19 -56 0 -18 -9 -43 -19 -56 -17 -21 -30 -24 -100 -27 l-81 -4 0 87 0 87 81 -4 c70 -3 83 -6 100 -27z"/>
+                </g>
+            </svg>
+        </div>
+        <div class="reg-buttons">
+            <a href="./register.html" id="signup">Sign up</a>
+            <a href="./login.html" id="login">Login</a>
+            <a href="./logout.html" id="logout">Log out</a>
+        </div>
+    </header>
+
+    <main class="center">
+        <div class="container">
+            <h3>Есть новость, которой хочется поделиться?</h3>
+            <div class="container-block">
+                <div class="container-img"></div>
+                <div class="container-text">
+                    <h4>Это место создано для ваших новостей</h4>
+                    <p>без имени, без аватарки, без всяких следов</p>
+                    <a href="./new-post.html">Выложить пост</a>
+                </div>
+            </div>
+        </div>
+        <div id="posts"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>© 2025 Blog API. <a href="https://github.com/Apander-204/blog_api_TOP">GitHub.</a></p>
+        </div>
+    </footer>
+
+    <script>
+        async function loadPosts() {
+            try {
+                const response = await fetch('/api/getallposts');
+            
+                if (!response.ok) {
+                    throw new Error('Error loading posts');
+                }
+            
+                const posts = await response.json();
+                displayPosts(posts);
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('posts').innerHTML = '<p>Error loading posts</p>';
+            }
+        }
+
+        function displayButtons() {
+            const register = document.getElementById('signup');
+            const login = document.getElementById('login');
+            const logout = document.getElementById('logout');
+
+            const token = localStorage.getItem('token');
+
+            if (!token) {
+                logout.remove();
+            }
+            else {
+                login.remove();
+                register.remove();
+            }
+        }
+
+        function displayPosts(posts) {
+            const postsContainer = document.getElementById('posts');
+        
+            if (!posts || posts.length === 0) {
+                postsContainer.innerHTML = '<p>There are no posts yet</p>';
+                return;
+            }
+
+            const postsHTML = posts.reverse().map(post => `
+                <div class="post" >
+                    <div class="bgc" style="background: ${post.bgc};"></div>
+                    <div class="post-content" >
+                        <h3>${post.title || 'Untitled'}</h3>
+                        <p>${post.message || ''}</p>
+                    </div>
+                    
+                </div>
+            `).join('');
+
+            postsContainer.innerHTML = postsHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPosts);
+        document.addEventListener('DOMContentLoaded', displayButtons);
+    </script>
+</body>
+</html>
