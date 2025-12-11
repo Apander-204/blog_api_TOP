@@ -48,7 +48,6 @@
                 if (response.ok) {
                     document.getElementById('message').innerHTML = `
                         <p style="color: green;">✅ ${result.message}</p>
-                        <p>Token: ${result.token}</p>
                     `;
                     localStorage.setItem('token', result.token);
                 } else {
