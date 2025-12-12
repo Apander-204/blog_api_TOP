@@ -4,7 +4,7 @@
 ## 🪧 Demo
 <div>
   <a href="https://blog-api-top-4b3t.onrender.com">Link to demo site</a> <br><br>
-  <img width="1194" height="628" alt="image" src="https://github.com/user-attachments/assets/1e63212e-03ea-4a12-b047-842f06496e5f" />
+  <img width="1161" height="917" alt="image" src="https://github.com/user-attachments/assets/915a4b27-9256-4b11-9375-cf8994413983" />
 </div>
 
 ## ⚙️ Technology and skills
